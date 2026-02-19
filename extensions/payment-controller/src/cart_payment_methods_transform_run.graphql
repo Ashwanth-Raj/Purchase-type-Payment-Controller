@@ -1,0 +1,29 @@
+# query CartPaymentMethodsTransformRunInput {
+#   paymentCustomization {
+#     metafield(namespace: "$app:payment-controller", key: "function-configuration") {
+#       value
+#     }
+#   }
+# }
+
+query CartPaymentMethodsTransformRunInput {
+  cart {
+    lines {
+      id
+      attribute(key: "purchase_type") {
+        value
+      }
+    }
+  }
+
+  paymentMethods {
+    id
+    name
+  }
+
+  shop {
+    metafield(namespace: "payment_rules", key: "settings") {
+      jsonValue
+    }
+  }
+}
